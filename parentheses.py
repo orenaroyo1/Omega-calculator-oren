@@ -1,19 +1,21 @@
 ﻿
+from Calculator import Calculator
 from Operators import Operators
 # A class that inherits from Operators for parenthetical operations to perform its own parenthetical operator operation.
-
 
 class parentheses(Operators):
     # The operator's features
     operator = "("  # operator sign
-    priority = 7  # prioritization
+    priority = 8  # prioritization
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 555
-
+    Calculator = Calculator()
     def __init__():
         super(parentheses.operator, parentheses.priority, parentheses.Place)
 
     def Do(self, equation):
+        if equation.find("(") == -1 and equation.find(")") == -1:
+            return equation
         countB = 0  # Count how many times there were parentheses to know if there is a pair of parentheses
         countE = 0  # Count how many times there were parentheses to know if there is a pair of parentheses
         Splace = 0  # Takes the starting position of the parenthetical expression
@@ -32,7 +34,7 @@ class parentheses(Operators):
                 Eplace = x
                 countE += 1
                 if countB == countE:
-                    if (Splace != 0 and equation[Splace-1] not in (super().PlaceL + super().PlaceM)) or ((Eplace < (len(equation)-1)) and ((equation[Eplace+1]) not in (super().PlaceM + super().PlaceR))):
+                    if (Splace != 0 and equation[Splace-1] not in (super().left_side_ops + super().middle_ops)) or ((Eplace < (len(equation)-1)) and ((equation[Eplace+1]) not in (super().middle_ops + super().right_side_ops))):
                         return "Error: No arithmetic operation after the parentheses "
                     elif Splace == Eplace-1:
                         return "Error: There are parentheses without an expression or value inside."
