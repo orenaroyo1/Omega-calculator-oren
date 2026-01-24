@@ -1,19 +1,19 @@
 ﻿
-from Calculator import Calculator
+from Operators import Operators
 from Operators import Operators
 # A class that inherits from Operators for parenthetical operations to perform its own parenthetical operator operation.
 
-class parentheses(Operators):
+class Parentheses(Operators):
     # The operator's features
     operator = "("  # operator sign
     priority = 8  # prioritization
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 555
-    Calculator = Calculator()
-    def __init__():
-        super(parentheses.operator, parentheses.priority, parentheses.Place)
 
-    def Do(self, equation):
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
+
+    def Do(self, equation, calculator_instance):
         if equation.find("(") == -1 and equation.find(")") == -1:
             return equation
         countB = 0  # Count how many times there were parentheses to know if there is a pair of parentheses
@@ -28,7 +28,7 @@ class parentheses(Operators):
                 if countB == 0:
                     Splace = x
                 countB += 1
-            elif x == ")":
+            elif equation[x] == ")":
                 if countB == 0:
                     return "Error: No matching opening and closing parentheses"
                 Eplace = x
@@ -39,7 +39,7 @@ class parentheses(Operators):
                     elif Splace == Eplace-1:
                         return "Error: There are parentheses without an expression or value inside."
                     else:
-                        return equation[0:Splace] + super().calculator(equation[Splace+1:Eplace]) + equation[(Eplace+1):]
+                        return equation[0:Splace] + str(calculator_instance.solve(equation[Splace+1:Eplace])) + equation[(Eplace+1):]
         if countB == 0:
             return equation
         else:

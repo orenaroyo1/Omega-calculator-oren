@@ -2,12 +2,13 @@
 class Modulo(Operators):
     # The operator's features
     operator = "%"  # operator sign
-    priority = 6  # prioritization
+    priority = 5  # prioritization
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 0
 
-    def __init__():
-        super(Modulo.operator, Modulo.priority, Modulo.Place)
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
+
 
         # Helper method to calculate Modulo
     def calculate_Modulo(self, n1, n2):
@@ -16,7 +17,7 @@ class Modulo(Operators):
 
     # Validates syntax, simplifies minuses, calculates the Modulo, and updates the equation.    def Do(self, equation):
     def Do(self, equation):    
-        op = self().operator
+        op = self.operator
         
         operator_index = equation.find(op)
         if operator_index == -1:
@@ -111,4 +112,4 @@ class Modulo(Operators):
         if result_str.endswith(".0"):
              result_str = result_str[:-2]
 
-        return equation[:start_replace_index] + self().result_str + equation[end_replace_index:]
+        return equation[:start_replace_index] + result_str + equation[end_replace_index:]

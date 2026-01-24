@@ -1,9 +1,11 @@
-from Calculator import Calculator
-class Operators:
+import Calculator
+from abc import ABC, abstractmethod
+#from Calculator import Calculator
+class Operators(ABC):
 
     # Dictionary with prioritization of actions
     Precedence_intensity = {1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: ""}
-    ListOperators = ""  # List of all actions
+    ListOperators = ")"  # List of all actions
     middle_ops = ""  # List of operators that come in the middle
     left_side_ops = ""  # A list of all operators that come to the left of a number.
     right_side_ops = ""  # A list of all operators that come to the right of a number
@@ -11,19 +13,25 @@ class Operators:
     # Constructor action that adds orators to static variables according to its properties
 
     def __init__(self, operator: str, priority: int, Place: int):
-        if operator not in ListOperators:
-            ListOperators += operator
-            if property in Operators.Precedence_intensity:
-                Operators.Precedence_intensity[priority] = Operators.Precedence_intensity[priority] + operator
-            else:
-                Operators.Precedence_intensity[priority] = operator
-            if Place == 1:
-                right_side_ops += operator
-            elif Place == 0:
-                left_side_ops += operator
-            elif Place == -1:
-                middle_ops += operator
+        Operators.ListOperators += operator
+        if priority in Operators.Precedence_intensity:
+            Operators.Precedence_intensity[priority] = Operators.Precedence_intensity[priority] + operator
+        else:
+            Operators.Precedence_intensity[priority] = operator
 
+        if Place == 1:
+            Operators.left_side_ops += operator
+        elif Place == 0:
+            Operators.middle_ops += operator
+        elif Place == -1:
+            Operators.left_side_ops += operator
+    @staticmethod
+    def get_ListOperators():
+        return Operators.ListOperators
+
+    @staticmethod
+    def get_Precedence_intensity():
+        return Operators.Precedence_intensity
     # Abstract operation of all operator classes inheriting from this class to perform the operation of the operand
     @abstractmethod
     def Do(self, equation):
@@ -43,7 +51,7 @@ class Operators:
             return equation
         replacement = ""
         
-        if y >= 0 and equation[y] in super().middle_ops:
+        if y >= 0 and equation[y] in self.middle_ops:
             if minus_count % 2 == 0:
                 replacement = ""   
             else:
@@ -55,8 +63,3 @@ class Operators:
             else:
                 replacement = "-"  
         return equation[0:y+1] + replacement + equation[number_start_index:]
-    def get_Precedence_intensity(self):
-        return self.Precedence_intensity
-
-    def get_ListOperators(self):
-        return self.ListOperators

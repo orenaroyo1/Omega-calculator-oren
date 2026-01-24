@@ -6,11 +6,12 @@ class Factorial(Operators):
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 1
 
-    def __init__():
-        super(Factorial.operator, Factorial.priority, Factorial.Place)
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
+
     # A function that performs the arithmetic operation of the assembly
 
-    def get_factorial(number):
+    def get_factorial(self, number):
         n = int(number)
         if n == 0 or n == 1:
             return 1
@@ -18,7 +19,7 @@ class Factorial(Operators):
         for i in range(2, n + 1):
             result *= i
 
-        return result+""
+        return result
     #A function that accepts a mathematical expression and processes it and checks for errors in the expression.
     def Do(self, equation):
         operator_index = equation.find("!")
@@ -38,4 +39,4 @@ class Factorial(Operators):
             return "Error: Missing operator before the number"
         if not factorial_operand.isdigit():
             return "Error: Input must be a valid non-negative integer."
-        return equation[0:x] + self.get_factorial(factorial_operand) + equation[operator_index+1:]
+        return equation[0:x] + str(self.get_factorial(float(factorial_operand))) + equation[operator_index+1:]

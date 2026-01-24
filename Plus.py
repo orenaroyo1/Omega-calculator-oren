@@ -7,13 +7,13 @@ class Plus(Operators):
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 0
 
-    def __init__():
-        super(Plus.operator, Plus.priority, Plus.Place)
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
+
 
         # Helper method to calculate Plus
     def calculate_Plus(self, n1, n2):
         return n1+n2
-
     # Validates syntax, simplifies minuses, calculates the Plus, and updates the equation.    def Do(self, equation):
     def Do(self, equation):    
         op = self.operator
@@ -111,4 +111,5 @@ class Plus(Operators):
         if result_str.endswith(".0"):
              result_str = result_str[:-2]
 
-        return equation[:start_replace_index] + self().result_str + equation[end_replace_index:]
+        return equation[:start_replace_index] + result_str + equation[end_replace_index:]
+

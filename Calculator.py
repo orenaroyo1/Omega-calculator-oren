@@ -15,63 +15,66 @@ from Unary import Unary
 from DigitSum import DigitSum
 
 class Calculator:
-    Average = Average()
-    Calculator = Calculator()
-    Division = Division()
-    Exponentiation = Exponentiation()
-    Factorial = Factorial()
-    Maximum = Maximum()
-    Minimum = Minimum()
-    Minus = Minus()
-    Modulo = Modulo()
-    Multiplication = Multiplication()
-    Negation = Negation()
-    Operators = Operators()
-    Parentheses = Parentheses()
-    Plus = Plus()
-    Unary = Unary()
-    ListOperators = Operators.get_ListOperators()
-    Precedence_intensity = Operators.get_Precedence_intensity()
-    DigitSum = DigitSum()
+
     def __init__(self):
-        pass
-    @staticmethod
-    def Calculator(self, equation):
-        for char in equation:
-            if not (char in self.ListOperators or char == '.' or char.isdigit()):
-                return "There are invalid characters!  - /n" + equation
+        self.Average = Average()
+        self.Division = Division()
+        self.Exponentiation = Exponentiation()
+        self.Factorial = Factorial()
+        self.Maximum = Maximum()
+        self.Minimum = Minimum()
+        self.Minus = Minus()
+        self.Modulo = Modulo()
+        self.Multiplication = Multiplication()
+        self.Negation = Negation()
+        self.Parentheses = Parentheses()
+        self.Plus = Plus()
+        self.Unary = Unary()
+        self.DigitSum = DigitSum()
+        self.ListOperators = Operators.get_ListOperators()
+        self.intensity = Operators.get_Precedence_intensity()
+
+    def solve(self,equation):
+
+        for i in range(len(equation)):
+            char = equation[i]
+            if not ((char in self.ListOperators) or (char == '.') or (char.isdigit())):
+                return "There are invalid characters!  - " + equation
 
         if equation.find("..") != -1:
             return "There are invalid characters!"
 
         equation = equation.replace(" ", "")
-
-        for x in range(1,9):
-            for char in equation:
-                if char in self.Precedence_intensity[x]:
-                    if x == 8:
-                        equation = Parentheses.Do(equation)
-                    elif x == 7:
-                        equation = Factorial.Do(equation)
-                        equation = DigitSum.Do(equation)
-                    elif x == 7:
-                        equation = Negation.Do(equation)
-                    elif x == 6:
-                        equation = Average.Do(equation)
-                        equation = Minimum.Do(equation)
-                        equation = Maximum.Do(equation)
-                    elif x == 5:
-                        equation = Modulo.Do(equation)
-                    elif x==4:
-                        equation = Exponentiation.Do(equation)
-                    elif x == 3:
-                        equation = Unary.Do(equation)
-                    elif x == 2:
-                        equation = Division.Do(equation)
-                        equation = Multiplication.Do(equation)
-                    elif x== 1:
-                        equation = Plus.Do(equation)
-                        equation = Minus.Do(equation)
+        for key in sorted(self.intensity.keys(), reverse=True):
+            while (any(char in equation for char in self.intensity[key]) and self.intensity[key] != ''):
+                if (equation.find("--") == -1) and "--" in self.intensity[key]:
+                    break
+                for i in range(len(equation)):
+                    char = equation[i]
+                    if not ((char in self.ListOperators) or (char == '.') or (char.isdigit())):
+                        return equation
+                if key == 8:
+                        equation = self.Parentheses.Do(equation, self) 
+                elif key == 7:
+                        equation = self.Factorial.Do(equation)
+                        equation = self.DigitSum.Do(equation)
+                        equation = self.Negation.Do(equation)
+                elif key == 6:
+                        equation = self.Average.Do(equation)
+                        equation = self.Minimum.Do(equation)
+                        equation = self.Maximum.Do(equation)
+                elif key == 5:
+                        equation = self.Modulo.Do(equation)
+                elif key ==4:
+                        equation = self.Exponentiation.Do(equation)
+                elif key == 3:
+                        equation = self.Unary.Do(equation)
+                elif key == 2:
+                        equation = self.Division.Do(equation)
+                        equation = self.Multiplication.Do(equation)
+                elif key == 1:
+                        equation = self.Plus.Do(equation)
+                        equation = self.Minus.Do(equation)
 
         return equation
 

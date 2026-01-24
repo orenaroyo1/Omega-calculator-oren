@@ -7,12 +7,14 @@ class Multiplication(Operators):
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 0
 
-    def __init__():
-        super(Multiplication.operator, Multiplication.priority, Multiplication.Place)
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
+
+   
 
         # Helper method to calculate Multiplication
     def calculate_Multiplication(self, n1, n2):
-        return n1*n2
+        return (float(n1)*float(n2))
 
     # Validates syntax, simplifies minuses, calculates the Multiplication, and updates the equation.    def Do(self, equation):
     def Do(self, equation):    
@@ -111,4 +113,4 @@ class Multiplication(Operators):
         if result_str.endswith(".0"):
              result_str = result_str[:-2]
 
-        return equation[:start_replace_index] + self().result_str + equation[end_replace_index:]
+        return equation[:start_replace_index] + result_str + equation[end_replace_index:]

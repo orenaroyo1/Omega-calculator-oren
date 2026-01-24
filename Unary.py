@@ -1,4 +1,5 @@
-﻿from Operators import Operators
+﻿from pickle import TRUE
+from Operators import Operators
 class Unary(Operators):
     # The operator's features
     operator = "--"  # operator sign
@@ -6,11 +7,13 @@ class Unary(Operators):
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 0
 
-    def __init__():
-        super(Unary.operator, Unary.priority, Unary.Place)
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
+
+    
     # Validates syntax, simplifies the first consecutive operator sequence based on context, and updates the equation.
     def Do(self, equation):
-        op = self().operator
+        op = self.operator
         index = equation.find(op)
         
         if index == -1:
@@ -18,7 +21,7 @@ class Unary(Operators):
             
         count = 0
         i = index
-        while i < len(equation) and equation[i] == op:
+        while i < len(equation) and equation[i] == "-":
             count += 1
             i += 1
         if count < 2:
@@ -26,16 +29,16 @@ class Unary(Operators):
             
         if i >= len(equation):
             return "Error: Invalid format"
-        
         right_char = equation[i]
         if not right_char.isdigit():
              return "Error: Sequence must be followed by a number starting with a digit"# לעשות הודעת שגיאה שחייב מספר אחרי מינוס 
-        has_operator_before = False
-        is_number_before = False
-        
+        has_operator_before = True
+        is_number_before = True
         if index > 0:
+            has_operator_before = False
+            is_number_before = False
             left_char = equation[index - 1]
-            if left_char in super().middle_ops:
+            if left_char in self.middle_ops:
                 has_operator_before = True
             elif left_char.isdigit():
                 is_number_before = True
@@ -49,11 +52,10 @@ class Unary(Operators):
             if count % 2 == 0:
                 replacement = ""
             else:
-                replacement = op
+                replacement = "-"
         else:
             if count % 2 == 0:
                 replacement = "+"
             else:
-                replacement = op
-        
+                replacement = "-"
         return equation[:index] + replacement + equation[i:]

@@ -2,24 +2,38 @@
 from Operators import Operators
 class Minus(Operators):
     # The operator's features
-    operator = "+"  # operator sign
+    operator = "-"  # operator sign
     priority = 1  # prioritization
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 0
 
-    def __init__():
-        super(Minus.operator, Minus.priority, Minus.Place)
+    def __init__(self):
+        super().__init__(self.operator, self.priority, self.Place)
 
         # Helper method to calculate Minus
     def calculate_Minus(self, n1, n2):
-        return n1-n2
+        return float(n1)-float(n2)
 
+    def is_single_negative(self, equation):
+        if len(equation) > 1 and equation[0] == '-':
+            try:
+                float(equation[1:])
+                return True
+            except ValueError:
+                return False
+        return False
     # Validates syntax, simplifies minuses, calculates the Minus, and updates the equation.    def Do(self, equation):
-    def Do(self, equation):    
+    def Do(self, equation): 
+        if(self.is_single_negative(equation)):
+            print(equation)
+            return ""
+
         op = self.operator
-        
-        operator_index = equation.find(op)
-        if operator_index == -1:
+        start_check = 0 
+        if(equation.find(op) ==0 ):
+            start_check =1
+        operator_index = equation[start_check:].find(op)
+        if operator_index == -1 or (operator_index == 0 and equation[1].isdigit()):
             return equation
         if operator_index == len(equation) - 1:
             return f"Error: Operator ({op}) must be followed by a number"
@@ -42,7 +56,7 @@ class Minus(Operators):
             
             if temp_idx < len(equation) and (equation[temp_idx].isdigit()):
                 equation = super().simplify_minuses(equation, temp_idx)
-                operator_index = equation.find(op)
+                operator_index = equation[start_check:].find(op)
             else:
                 return "Error: Expected a valid number after the operator." # לשים שגיאה שאין מספר תקין בהכל 
 
@@ -52,7 +66,7 @@ class Minus(Operators):
         
         if x >= 0 and equation[x] == '-':
             equation = super().simplify_minuses(equation, x + 1)
-            operator_index = equation.find(op)
+            operator_index = equation[start_check:].find(op)
 
         end_left_num = operator_index 
         x = operator_index - 1
@@ -111,4 +125,4 @@ class Minus(Operators):
         if result_str.endswith(".0"):
              result_str = result_str[:-2]
 
-        return equation[:start_replace_index] + self().result_str + equation[end_replace_index:]
+        return equation[:start_replace_index] + result_str + equation[end_replace_index:]
