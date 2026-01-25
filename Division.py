@@ -106,6 +106,8 @@ class Division(Operators):
         if is_num2_negative:
             num2 = -num2
 
+        if num2 == 0:
+            return "Error: It is not allowed to divide a number by 0"
         avg_result = self.calculate_Division(num1, num2)
         
         result_str = str(avg_result)

@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 class Operators(ABC):
 
     # Dictionary with prioritization of actions
-    Precedence_intensity = {1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: ""}
+    Precedence_intensity = {1: "", 2: "", 3: "--", 4: "", 5: "", 6: "", 7: ""}
     ListOperators = ")"  # List of all actions
     middle_ops = ""  # List of operators that come in the middle
     left_side_ops = ""  # A list of all operators that come to the left of a number.

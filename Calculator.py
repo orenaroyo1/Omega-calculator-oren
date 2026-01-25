@@ -54,6 +54,7 @@ class Calculator:
                     if not ((char in self.ListOperators) or (char == '.') or (char.isdigit())):
                         return equation
                 if key == 8:
+                        equation = self.Unary.Do(equation)
                         equation = self.Parentheses.Do(equation, self) 
                 elif key == 7:
                         equation = self.Factorial.Do(equation)

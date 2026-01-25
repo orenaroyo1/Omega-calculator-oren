@@ -3,7 +3,7 @@ from Operators import Operators
 class Unary(Operators):
     # The operator's features
     operator = "--"  # operator sign
-    priority = 3  # prioritization
+    priority = 8  # prioritization
     # It doesn't matter where it is located, because it must be among the oprots.
     Place = 0
 
